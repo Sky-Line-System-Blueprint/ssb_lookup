@@ -205,6 +205,7 @@ class TestEveryReader(Sandbox):
         answer.write_text('{"can_cu": [{"loai": "VT", "ma": "VT008", "trich": "x"}]}', encoding="utf-8")
         os.chdir(self.outside)
         extra = {"steps": ["QT_X"], "f3b-signals": ["--from", "2026-01-01"], "x-core": ["QT_X", "--hash", "ab"],
+                 "doc-quote": ["DOC.X", "--quote", "một câu"],
                  "cite-check": [str(answer)], "get": ["/api/v1"], "setup": ["--replace"], "check": []}
         for cmd in ("check", "setup", "cite-check", *ssb.ROUTES):
             with self.subTest(cmd), contextlib.redirect_stdout(io.StringIO()) as out, \

@@ -12,7 +12,8 @@ MAX_BYTES = 10_000
 
 # Chụp từ bản 0.1.0, trước khi tách. Thêm tool mới thì thêm vào đúng nhóm.
 TOOLS_DAILY = (
-    "resolve_role", "resolve_owner", "resolve_combo", "search_doc", "search_bm", "get_doc", "get_bm",
+    "resolve_role", "resolve_owner", "resolve_combo", "search_doc", "search_doc_content",
+    "check_doc_quote", "search_bm", "get_doc", "get_bm",
     "get_unit_des", "get_role_des", "get_system_status", "list_catalog", "submit_log",
 )
 TOOLS_BY_REF = {
@@ -92,6 +93,17 @@ class SkillSplit(unittest.TestCase):
             for part in ("`resolved_dv`", "not_owner_level", "`unit.id`", "no_match", "`get_unit_des"):
                 self.assertIn(part, text)
         self.assertIn("`references/organization.md`", line)
+
+    def test_doc_content_rule(self):
+        """Quy tắc 5 giữ đủ điều phải nhớ khi trả lời từ nội dung văn bản; cách đọc kết quả ở doc_content.md."""
+        rule = _read(SKILL).split("\n5. ", 1)[1].split("\n6. ", 1)[0]
+        for part in ("mã văn bản và số trang", "bản scan", "`effective=false`", "`check_doc_quote`", "`checkable=false`",
+                     "`references/doc_content.md`"):
+            self.assertIn(part, rule)
+        detail = _read(REFS / "doc_content.md")
+        for part in ("`search_doc`", "`search_doc_content", "`check_doc_quote", "`index_empty: true`", "`stale: true`",
+                     "`unverified_parts`", "`not_allowed`", "`Unknown tool`", "`HTTP 404`"):
+            self.assertIn(part, detail)
 
     def test_skill_catalog_on_older_server(self):
         text = _read(REFS / "skill_catalog.md")

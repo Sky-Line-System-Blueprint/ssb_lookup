@@ -12,7 +12,7 @@
 
 - `loai`: `VT` · `DV` · `DOC` · `BM` · `F3` (`QT_…`, hoặc `QT_…|B3` khi nói về một bước) · `F0`/`F1`/`F2`. `ma` chép đúng mã tool trả, không tự ghép.
 - `trich`: chép **nguyên văn** từ kết quả tool cho đúng mã đó (tên vị trí, tên đơn vị, tên bước, tên nhiệm vụ…), ít nhất 3 chữ, không diễn đạt lại; lược giữa chừng thì dùng `…`, không chèn chú thích của mình trong ngoặc vuông (`[1]`, `[sửa đổi]`) vì chữ trong ngoặc cũng phải có nguyên văn. Không có đoạn nào để chép thì để `""` — khi đó chỉ kiểm mã.
-- Căn cứ F3 trích từ `f3_version` (`core.steps` của bước được nêu). Căn cứ DOC hiện luôn ra «chưa có chữ» khi kiểm vì kênh này chưa trả chữ văn bản — vẫn ghi đúng mã DOC, đừng đổi sang loại khác cho «đạt».
+- Căn cứ F3 trích từ `f3_version` (`core.steps` của bước được nêu). Căn cứ DOC về nội dung văn bản: chép từ đoạn trích của `search_doc_content`, bỏ dấu «», kiểm bằng `check_doc_quote` trước khi ghi. `cite-check` chưa tra chữ văn bản nên luôn báo «chưa có chữ» với DOC — vẫn ghi đúng mã DOC, đừng đổi sang loại khác cho «đạt».
 - Không có tool nào trả mã cho một khẳng định → đó là điều bạn **không** biết từ SSB: nói rõ, đừng gắn căn cứ gần đúng.
 - Người dùng muốn kiểm: lưu câu trả lời thành file `.md` rồi `python ssb.py cite-check <file hoặc thư mục>` — in % căn cứ đạt và lý do từng căn cứ không đạt. `calibrated: false` = con số chỉ để xem; lệnh không thấy khẳng định thiếu căn cứ.
 

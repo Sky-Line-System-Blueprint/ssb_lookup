@@ -304,6 +304,16 @@ class TestCli(unittest.TestCase):
             self.assertEqual(seen[0].get_header("Authorization"), f"Bearer {TOK}")
         rc, seen, _ = self._run(["docs", "quy chế", "--limit", "5"])
         self.assertEqual(seen[0].full_url, "http://h:8765/api/v1/docs?q=quy+ch%E1%BA%BF&limit=5")
+        rc, seen, _ = self._run(["docs-content", "nghỉ phép"])
+        self.assertEqual(seen[0].full_url, "http://h:8765/api/v1/docs/content?q=ngh%E1%BB%89+ph%C3%A9p")
+        rc, seen, _ = self._run(["docs-content", "nghỉ phép", "--limit", "5", "--include-superseded"])
+        self.assertEqual(seen[0].full_url,
+                         "http://h:8765/api/v1/docs/content?q=ngh%E1%BB%89+ph%C3%A9p&limit=5&include_superseded=true")
+        rc, seen, _ = self._run(["doc-quote", "DOC.ABC.01", "--quote", "một câu bất kỳ"])
+        self.assertEqual(seen[0].full_url,
+                         "http://h:8765/api/v1/docs/DOC.ABC.01/quote?quote=m%E1%BB%99t+c%C3%A2u+b%E1%BA%A5t+k%E1%BB%B3")
+        rc, seen, _ = self._run(["doc-quote", "01/2020/ABC", "--quote", "một câu"])  # số in có "/" phải mã hóa
+        self.assertEqual(seen[0].full_url, "http://h:8765/api/v1/docs/01%2F2020%2FABC/quote?quote=m%E1%BB%99t+c%C3%A2u")
         rc, seen, _ = self._run(["steps", "QT_TCNS_01", "--step", "B1"])
         self.assertEqual(seen[0].full_url, "http://h:8765/api/v1/f3/steps?f3_id=QT_TCNS_01&step=B1")
         rc, seen, _ = self._run(["steps", "--form", "BM.TCNS.07"])
@@ -379,6 +389,10 @@ class TestCli(unittest.TestCase):
             self.assertEqual(ssb.main(["role"]), 2)
             self.assertEqual(ssb.main(["f3b-signals"]), 2)
             self.assertEqual(ssb.main(["duties"]), 2)
+            self.assertEqual(ssb.main(["docs-content"]), 2)
+            self.assertEqual(ssb.main(["doc-quote", "DOC.ABC.01"]), 2)
+            self.assertEqual(ssb.main(["doc-quote", "DOC.ABC.01", "--quote", " "]), 2)
+            self.assertEqual(ssb.main(["doc-quote", "--quote", "một câu"]), 2)
             self.assertEqual(ssb.main(["steps"]), 2)
             self.assertEqual(ssb.main(["p"]), 2)
             self.assertEqual(ssb.main(["p-role"]), 2)

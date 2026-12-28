@@ -11,6 +11,7 @@
 
 ## Chi tiết
 
+- Tool ghi làm thay chính người giữ token; nhật ký việc ghi người đó, kèm dấu «qua kênh máy».
 - **Lượt 1**: gọi tool **không** kèm `ma`. SSB chưa ghi gì, trả `xem_truoc` (`truoc`, `sau`, `doi` = các trường đổi), `canh_bao` (mỗi mục `ma`, `truong`, `loi`), `base`, `ma`.
 - Đưa người dùng xem bằng lời thường: việc nào, đổi gì (từ → thành), và **mọi** dòng `canh_bao` (chép nguyên câu `loi`). Hỏi thẳng «Ghi không?» rồi chờ.
 - **Lượt 2** chỉ khi người dùng đồng ý rõ ràng, trong cuộc trò chuyện này, với đúng bản xem trước đó: gọi lại **cùng tool, cùng tham số**, thêm `base` và `ma` của lượt 1. `da_ghi: true` = đã ghi. Đồng ý cho việc này không phải đồng ý cho việc khác: nhiều việc thì xem trước và hỏi từng việc, hoặc gộp một lần bằng `task_import`.
