@@ -19,7 +19,7 @@ KINDS = ("VT", "DV", "DOC", "BM", "F3", "F0", "F1", "F2")
 SUFFIXES = (".md", ".txt", ".json")
 NOTE = ("Chưa hiệu chỉnh — con số chỉ để xem, không dùng để chặn (ADR-105 §3). Đếm theo căn cứ: mã có thật, "
         "đoạn trích nằm nguyên văn trong bản ghi SSB. Khẳng định không kèm căn cứ thì lệnh không thấy — QA gán nhãn mẫu.")
-DOC_NOTE = "kênh máy chưa trả chữ văn bản — căn cứ DOC chưa đạt được (chờ SSB ADR-084)"
+DOC_NOTE = "lệnh này chưa tra chữ văn bản — kiểm câu trích bằng check_doc_quote hoặc ssb.py doc-quote (SSB ADR-084)"
 _PATHS = {"VT": "/api/v1/roles/", "DV": "/api/v1/units/", "DOC": "/api/v1/docs/", "BM": "/api/v1/forms/",
           "F3": "/api/v1/f3/versions/"}
 _FENCE = re.compile(r"```json[ \t]*\r?\n(.*?)```", re.S | re.I)

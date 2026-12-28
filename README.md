@@ -50,6 +50,8 @@ python ssb.py role  "Giám đốc Ban Tổ chức nhân sự"   # → VT###
 python ssb.py owner "Ban Tổ chức - Nhân sự"          # → DV### + trưởng ban
 python ssb.py combo "GVBM"                           # → nhãn gộp RACI
 python ssb.py docs  "quy chế"                        # tìm văn bản
+python ssb.py docs-content "nghỉ phép năm"           # tìm theo nội dung văn bản → đoạn trích + số trang
+python ssb.py doc-quote DOC.ABC.01 --quote "câu cần kiểm"   # câu trích có nguyên văn trong văn bản không (không trả chữ)
 python ssb.py doc   DOC.TCNS.01                      # một văn bản đủ trường
 python ssb.py forms "phiếu"                          # tìm biểu mẫu
 python ssb.py status                                 # tình trạng hệ thống
@@ -108,7 +110,7 @@ Agent kết câu trả lời có dữ liệu SSB bằng một khối `can_cu` (S
 
 - Con số mang `calibrated: false`: chỉ để xem, không chặn gì, cho tới khi QA hiệu chỉnh.
 - Lệnh chỉ đọc. Câu trả lời ở lại máy bạn; kit không gửi câu hỏi hay câu trả lời về SSB.
-- Căn cứ DOC hiện chưa đạt được, vì kênh máy chưa trả chữ văn bản.
+- Căn cứ DOC hiện chưa đạt được, vì lệnh này chưa tra chữ văn bản. Kiểm từng câu trích bằng `check_doc_quote` hoặc `python ssb.py doc-quote`.
 - **Mẫu hằng tháng:** QA lấy 20 câu trả lời thật mỗi tháng. Người hỏi tự chọn câu muốn đưa vào mẫu, lưu thành `.md` (bỏ phần có thông tin cá nhân) và gửi QA qua kênh nội bộ. QA chạy `cite-check` trên thư mục mẫu và gán nhãn đúng/sai cho từng khẳng định. Đủ mẫu thì QA chốt ngưỡng (bước 7 của ADR-105).
 
 ## Sự cố

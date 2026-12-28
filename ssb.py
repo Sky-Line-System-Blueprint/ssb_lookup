@@ -7,6 +7,8 @@
   python ssb.py owner "Ban Tổ chức - Nhân sự" # tên ban → DV### + trưởng ban
   python ssb.py combo "GVBM"                  # nhãn gộp RACI
   python ssb.py docs  "quy chế" [--limit 20]  # tìm DOC
+  python ssb.py docs-content "nghỉ phép năm" [--limit 10] [--include-superseded]   # tìm DOC theo nội dung → đoạn trích + số trang
+  python ssb.py doc-quote DOC.ABC.01 --quote "câu cần kiểm"   # câu trích có nguyên văn trong DOC không (không trả chữ)
   python ssb.py forms "phiếu"   [--limit 20]  # tìm BM
   python ssb.py doc   DOC.TCNS.01             # một DOC đủ trường
   python ssb.py form  BM.TCNS.01              # một BM
@@ -78,6 +80,11 @@ ROUTES = {
     "owner": lambda a: ("/api/v1/resolve/owner", {"label": a.value}),
     "combo": lambda a: ("/api/v1/resolve/combo", {"token": a.value}),
     "docs": lambda a: ("/api/v1/docs", {"q": a.value, "limit": a.limit}),
+    "docs-content": lambda a: (
+        "/api/v1/docs/content",
+        {"q": a.value, "limit": a.limit, "include_superseded": "true" if a.include_superseded else None},
+    ),
+    "doc-quote": lambda a: (f"/api/v1/docs/{_q(a.value)}/quote", {"quote": a.quote}),
     "forms": lambda a: ("/api/v1/forms", {"q": a.value, "limit": a.limit}),
     "doc": lambda a: (f"/api/v1/docs/{_q(a.value)}", None),
     "form": lambda a: (f"/api/v1/forms/{_q(a.value)}", None),
@@ -160,6 +167,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("value", nargs="?", default="")
     ap.add_argument("--replace", action="store_true", help="setup: dán token mới thay token đang có")
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--include-superseded", action="store_true", help="docs-content: kèm văn bản đã bị thay / thu hồi")
+    ap.add_argument("--quote", default=None, help="doc-quote: câu trích cần kiểm (tối đa 500 ký tự)")
     ap.add_argument("--step", default=None, help="steps: mã bước (B1, CP2…)")
     ap.add_argument("--form", default=None, help="steps: mã BM/DOC thay cho mã quy trình")
     ap.add_argument("--seq", type=int, default=None, help="version: số thứ tự phiên bản (bỏ = đang hiệu lực)")
@@ -201,7 +210,7 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as e:
             print(f"server: không kết nối được ({e}) — kiểm mạng công ty / host.txt")
             return 3
-    if a.cmd in ("role", "owner", "combo", "docs", "forms", "doc", "form", "duties", "impact", "version", "p", "p-role", "task-events", "task-files") and not a.value:
+    if a.cmd in ("role", "owner", "combo", "docs", "docs-content", "forms", "doc", "form", "duties", "impact", "version", "p", "p-role", "task-events", "task-files") and not a.value:
         print(f"thiếu tham số: python ssb.py {a.cmd} \"<giá trị>\"", file=sys.stderr)
         return 2
     if a.cmd == "f3b-signals" and not a.date_from:
@@ -209,6 +218,9 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     if a.cmd == "x-core" and not (a.value and a.hash):
         print("thiếu tham số: python ssb.py x-core QT_... --hash <content_hash>", file=sys.stderr)
+        return 2
+    if a.cmd == "doc-quote" and not (a.value and (a.quote or "").strip()):
+        print("thiếu tham số: python ssb.py doc-quote DOC.... --quote \"<câu trích>\"", file=sys.stderr)
         return 2
     if a.cmd == "steps" and not (a.value or a.form):
         print("thiếu tham số: python ssb.py steps QT_... [--step B1]  hoặc  steps --form BM....", file=sys.stderr)
