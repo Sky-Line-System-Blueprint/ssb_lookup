@@ -7,7 +7,7 @@ Repo này nối Claude Code với **SSB** qua MCP server `ssb` (`.mcp.json` → 
 - Skill: `.claude/skills/ssb-lookup/SKILL.md` — dùng khi hỏi về chức danh (VT###), đơn vị (DV###), văn bản DOC (cả nội dung), biểu mẫu BM, trách nhiệm của vị trí trong quy trình, trạng thái hệ thống.
 - Không có MCP → `python ssb.py <lệnh>` (xem `python ssb.py -h`).
 - Mã phải lấy từ tool, không đoán. Ambiguous → hỏi người dùng. Trả lời bằng tiếng Việt, ghi mã kèm tên.
-- Câu trả lời có khẳng định về dữ liệu SSB → kết bằng khối ```json `{"can_cu": [{"loai", "ma", "trich"}]}` (trích nguyên văn từ kết quả tool — SKILL quy tắc 16); kiểm: `python ssb.py cite-check <file>`.
+- Câu trả lời có khẳng định về dữ liệu SSB → ghi căn cứ bằng chữ thường ngay trong câu (mã, tên, số trang nếu là văn bản). Khối `can_cu` chỉ dùng khi lưu câu trả lời thành tệp để kiểm bằng `python ssb.py cite-check <file>` (SKILL quy tắc 16).
 - Lỗi token → `python ssb.py setup` + `python ssb.py check` (token tại `~/.ssb/machine_token.txt`; không mở file token).
 - Báo `không dùng token: …` (mã thoát 4) = máy này giới hạn thư mục được dùng token (`~/.ssb/allowed_roots`) → báo người dùng; không đổi thư mục, không sửa danh sách để chạy tiếp.
 - Quyền nằm ở token: tool từ chối «chỉ dành cho …» khi `check` OK = token chưa có quyền tool đó → báo người dùng xin sysadmin, không thử đường khác.

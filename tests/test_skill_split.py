@@ -105,6 +105,21 @@ class SkillSplit(unittest.TestCase):
                      "`unverified_parts`", "`not_allowed`", "`Unknown tool`", "`HTTP 404`"):
             self.assertIn(part, detail)
 
+    def test_citation_block_only_in_saved_files(self):
+        """Trong hội thoại ghi căn cứ bằng chữ thường; khối `can_cu` chỉ dùng khi lưu thành tệp để kiểm."""
+        text = _read(SKILL)
+        self.assertNotIn("```json", text)
+        rule = text.split("\n16. ", 1)[1].split("\n17. ", 1)[0]
+        for part in ("chữ thường", "mã, tên, số trang", "không kèm khối `can_cu`", "lưu câu trả lời thành tệp",
+                     "`references/citation.md`"):
+            self.assertIn(part, rule)
+        root = SKILL_DIR.parents[2]
+        for name in ("CLAUDE.md", ".cursor/rules/ssb_lookup.mdc"):
+            line = next(ln for ln in _read(root / name).splitlines() if "`can_cu`" in ln)
+            self.assertIn("chữ thường", line, name)
+            self.assertIn("chỉ dùng khi lưu", line, name)
+        self.assertIn('{"can_cu": [', _read(REFS / "citation.md"))
+
     def test_skill_catalog_on_older_server(self):
         text = _read(REFS / "skill_catalog.md")
         for part in ("`Unknown tool`", "`HTTP 404`", "không kết luận là không có skill"):

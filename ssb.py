@@ -32,7 +32,7 @@
   python ssb.py p P2026T-001 [--build 1]      # một P đủ ruột (bước, RACI, tài liệu, tên lõi đổi) — chỉ token qa_admin
   python ssb.py p-role VT008 [--ky 2026T --build 1]   # vị trí → có mặt ở P nào, vai gì — chỉ token qa_admin
   python ssb.py p-report [--ky 2026T] --out report.json   # báo cáo phát hành bộ P (lớn) — chỉ token qa_admin
-  python ssb.py cite-check answer.md          # kiểm căn cứ cuối câu trả lời (khối ```json can_cu) — % chỉ để xem (ADR-105)
+  python ssb.py cite-check answer.md          # kiểm căn cứ của câu trả lời đã lưu (khối ```json can_cu) — % chỉ để xem (ADR-105)
   python ssb.py cite-check mau/2026-12/ --out kq.json   # cả thư mục mẫu (.md/.txt/.json)
   python ssb.py get /api/v1/...               # gọi thẳng đường bất kỳ (xem: python ssb.py get /api/v1)
 
