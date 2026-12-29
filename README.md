@@ -106,12 +106,12 @@ Máy nào chỉ muốn dùng token từ vài thư mục thì tạo tệp `~/.ssb
 
 ## Đo căn cứ câu trả lời (SSB ADR-105)
 
-Agent kết câu trả lời có dữ liệu SSB bằng một khối `can_cu` (SKILL quy tắc 16). `python ssb.py cite-check <file | thư mục>` tra từng căn cứ qua REST: mã phải có thật, đoạn trích phải nằm nguyên văn trong bản ghi SSB. Lệnh in % căn cứ đạt, tách theo loại, kèm lý do từng căn cứ không đạt.
+Trong hội thoại, agent ghi căn cứ bằng chữ thường: mã, tên, số trang. Muốn đo thì nhờ agent lưu câu trả lời thành tệp `.md` kèm khối `can_cu` (SKILL quy tắc 16, `references/citation.md`). `python ssb.py cite-check <file | thư mục>` tra từng căn cứ qua REST: mã phải có thật, đoạn trích phải nằm nguyên văn trong bản ghi SSB. Lệnh in % căn cứ đạt, tách theo loại, kèm lý do từng căn cứ không đạt.
 
 - Con số mang `calibrated: false`: chỉ để xem, không chặn gì, cho tới khi QA hiệu chỉnh.
 - Lệnh chỉ đọc. Câu trả lời ở lại máy bạn; kit không gửi câu hỏi hay câu trả lời về SSB.
 - Căn cứ DOC hiện chưa đạt được, vì lệnh này chưa tra chữ văn bản. Kiểm từng câu trích bằng `check_doc_quote` hoặc `python ssb.py doc-quote`.
-- **Mẫu hằng tháng:** QA lấy 20 câu trả lời thật mỗi tháng. Người hỏi tự chọn câu muốn đưa vào mẫu, lưu thành `.md` (bỏ phần có thông tin cá nhân) và gửi QA qua kênh nội bộ. QA chạy `cite-check` trên thư mục mẫu và gán nhãn đúng/sai cho từng khẳng định. Đủ mẫu thì QA chốt ngưỡng (bước 7 của ADR-105).
+- **Mẫu hằng tháng:** QA lấy 20 câu trả lời thật mỗi tháng. Người hỏi tự chọn câu muốn đưa vào mẫu, nhờ agent lưu thành `.md` kèm khối `can_cu` (bỏ phần có thông tin cá nhân) và gửi QA qua kênh nội bộ. QA chạy `cite-check` trên thư mục mẫu và gán nhãn đúng/sai cho từng khẳng định. Đủ mẫu thì QA chốt ngưỡng (bước 7 của ADR-105).
 
 ## Sự cố
 
